@@ -12,7 +12,7 @@ class Config:
     SQLALCHEMY_DATABASE_URI = "sqlite:///biteroute.db"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    AWS_REGION = os.getenv("AWS_REGION", "ap-south-1")
+    AWS_REGION = os.getenv("AWS_REGION", "ap-southeast-2")
 
     USERS_TABLE = "Users"
     RESTAURANTS_TABLE = "Restaurants"

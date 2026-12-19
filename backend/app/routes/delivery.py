@@ -220,7 +220,8 @@ def accept_delivery_order(order_id):
             ),
             ConditionExpression=(
                 "#order_status = :accepted "
-                "AND attribute_not_exists(delivery_partner_id)"
+                "AND (attribute_not_exists(delivery_partner_id) "
+                "OR delivery_partner_id = :empty)"
             ),
             ExpressionAttributeNames={
                 "#order_status": "status"
@@ -229,7 +230,8 @@ def accept_delivery_order(order_id):
                 ":partner": partner_id,
                 ":delivery_status": "Assigned",
                 ":assigned_at": now,
-                ":accepted": "Accepted"
+                ":accepted": "Accepted",
+                ":empty": ""
             }
         )
 
